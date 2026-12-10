@@ -463,6 +463,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 <p>What do you notice?</p>
+<p>The Maine samples are above the Panama samples. When I look at temperature too, the 21°C samples are on the left and the 29°C samples are on the right.</p>
 <p>The axis labels describe the variance in the dataset. In this dataset, the x-axis (<code>PC1</code>) and y-axis (<code>PC2</code>) account for 46% abd 18% of the variance, respectively. What is cool is that you can simply sum those values to get an idea of how much variability in your data are explained by these two axes, which is ~64% (this is pretty high!)</p>
 <p>So cool!</p></li>
 <li><p>Did you know that you can run the <code>plotPCA</code> with <strong><em>two</em></strong> variables to put on the plot?</p>
@@ -486,7 +487,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>rld_corr <span class="ot">&lt;-</span> <span class="fu">cor</span>(rld_mat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p>Now we can do the visualization, using <code>pheatmap</code>. All this will need is our correlation matrix and our mini-metadata table.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pheatmap</span>(rld_corr, <span class="at">annotation =</span> meta)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>What do you notice?</p></li>
+<p>What do you notice?</p>
+<p>The heatmap splits into two groups by temperature. Within the 21°C group, one Panama sample clusters with a Maine sample.</p></li>
 <li><p>Interestingly, there is a clear separation of the data by temperature (whew). You might also notice that in the samples from <code>21C</code> that one of the <code>Panama</code> samples is next to the <code>Maine</code> samples. This is a bit surprising, but I would not worry too much!</p>
 <p>With correlation values so high (&gt;0.99) there really are no outlier samples that we need to worry about.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -534,7 +536,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Before we look at the results, we should also adjsut the p-values using a generalized linear model (<code>apeglm</code>), which will make our estimates for differential expression a bit more conservative.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>res_maine_21_29_apeglm <span class="ot">&lt;-</span> <span class="fu">lfcShrink</span>(dds, <span class="at">coef =</span> <span class="st">"group_Maine_29C_vs_Maine_21C"</span>, <span class="at">type =</span> <span class="st">'apeglm'</span>, <span class="at">res =</span> result_maine_21C_29C)</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(res_maine_21C_29C_apeglm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Did you notice any difference in the summaries?</p></li>
+<p>Did you notice any difference in the summaries?</p>
+<p>In both summaries, 682 genes had higher expression at 29°C in Maine and 611 had lower expression. Shrinkage pulled the log2 fold changes closer to zero for genes with low counts.</p></li>
 <li><p>Let’s make some MA plots to visualize our results!</p>
 <p>We will start with the “raw” results</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plotMA</span>(res_maine_21_29, <span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>,<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
