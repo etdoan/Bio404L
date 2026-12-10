@@ -204,6 +204,9 @@ You made it!
     You can do this as many times as needed, although it can get confusing...
     :::
 14. Where are you now? How would you check?
+
+    After `cd ../..`, I’m back in my home directory. I can check with `pwd`.
+
 15. If you feel comfortable, make sure to move back into the Biol404L folder.
 16. One last task before we continue! Make a new directory called `Slurm_Scripts` then move into it!
 

@@ -415,6 +415,8 @@ how this works in class!
 
    What do you notice?
 
+   The Maine samples are above the Panama samples. When I look at temperature too, the 21°C samples are on the left and the 29°C samples are on the right.
+
    The axis labels describe the variance in the dataset. In this dataset, the
    x-axis (`PC1`) and y-axis (`PC2`) account for 46% abd 18% of the variance, respectively.
    What is cool is that you can simply sum those values to get an idea of how much
@@ -461,6 +463,8 @@ correlation matrix and our mini-metadata table.
    ```
 
    What do you notice?
+
+   The heatmap splits into two groups by temperature. Within the 21°C group, one Panama sample clusters with a Maine sample.
 
 9. Interestingly, there is a clear separation of the data by temperature (whew).
 You might also notice that in the samples from `21C` that one of the `Panama` samples
@@ -537,6 +541,8 @@ expression a bit more conservative.
    ```
 
    Did you notice any difference in the summaries?
+
+   In both summaries, 682 genes had higher expression at 29°C in Maine and 611 had lower expression. Shrinkage pulled the log2 fold changes closer to zero for genes with low counts.
 
 5. Let's make some MA plots to visualize our results!
 
