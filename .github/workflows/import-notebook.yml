@@ -1,0 +1,22 @@
+name: Import notebook files
+on:
+  push:
+    paths:
+      - '.github/workflows/import-notebook.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and unpack the notebook
+        run: |
+          echo '0919995f855039c0d6760429ce8d394e757bb5e346db23edd82790f1fc0d88e6  BIOL404L-school-notebook.zip' | sha256sum --check
+          unzip -q BIOL404L-school-notebook.zip
+          test -s docs/index.html
+          touch docs/.nojekyll
+          git rm -- BIOL404L-school-notebook.zip
+          git add --force -- .gitignore LICENSE README.md _quarto.yml docs guided-labs index.qmd labnotebook.Rproj media projects reading-notes styles.css weekly-notes
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish BIOL 404L notebook source and rendered pages'
+          git push origin HEAD:main
